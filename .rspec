@@ -1,0 +1,2 @@
+--pattern "**/*.spec.rb"
+--default_path .

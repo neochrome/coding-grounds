@@ -1,0 +1,14 @@
+#!/usr/bin/env bundle exec ruby
+# vim: ft=ruby
+
+require "filewatcher"
+
+def run_tests
+  system "bundle exec rspec"
+  puts "Watching for changes files... ctrl+c to exit"
+end
+
+run_tests
+Filewatcher.new(["./src/"]).watch do
+  run_tests
+end
